@@ -43,6 +43,8 @@ def build_entry():
 def main():
     text = build_entry()
     assert 1 <= len(text) <= 800, len(text)
+    assert "Patch-test" in text, "recipe must close with a patch-test note"
+    assert text.count("g") >= 10, "every ingredient needs a gram amount"
     out_dir = os.environ.get("OUTPUT_DIR", "/output")
     os.makedirs(out_dir, exist_ok=True)
     path = os.path.join(out_dir, "entry.txt")  # UTF-8, 1-800 chars
